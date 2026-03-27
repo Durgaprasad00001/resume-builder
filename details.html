@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Details — Smart Resume Builder</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <style>
+    .details-layout { max-width: 800px; margin: 40px auto; padding: 0 24px 100px; display: flex; flex-direction: column; gap: 24px; }
+    .details-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .details-title { font-size: 2.2rem; font-family: 'Playfair Display', serif; color: #fff; }
+    .details-subtitle { color: var(--text-2); font-size: 1.05rem; }
+    
+    /* Override form-section strictly for scrolling layout */
+    .form-section { display: block; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .form-section-title { font-size: 1.3rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; color: var(--gold); }
+    .form-section-title::before { content: ''; width: 4px; height: 18px; background: var(--gold); border-radius: 2px; }
+
+    /* Sticky Bottom Bar */
+    .bottom-action-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(22,22,29,0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+    .bottom-action-bar-inner { max-width: 800px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body style="background: var(--bg); padding-bottom: 80px;">
+
+  <!-- ── Topbar ── -->
+  <header style="padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50;">
+    <a href="dashboard.html" style="display: flex; align-items: center; gap: 8px; color: var(--text-2); text-decoration: none; font-weight: 500;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Dashboard
+    </a>
+    <div style="font-family: 'Playfair Display', serif; color: #fff; font-weight: 700; font-size: 1.2rem;">Step 1: Enter Details</div>
+    <div class="save-indicator">
+      <span class="save-dot" id="save-dot"></span>
+      <span id="save-label" style="font-size:0.75rem;color:var(--text-muted);">All changes saved</span>
+    </div>
+  </header>
+
+  <div class="details-layout">
+    <div class="details-header">
+      <h1 class="details-title">Your Profile</h1>
+      <p class="details-subtitle">Fill in the details you'd like to include on your resume. You can leave any section blank if you don't need it.</p>
+    </div>
+
+    <!-- ── Settings ── -->
+    <div class="form-section">
+      <div class="form-section-title">Resume Name</div>
+      <div class="form-group mb-0">
+        <label class="form-label" for="editor-resume-title">Document Title (Internal)</label>
+        <input class="form-input" type="text" id="editor-resume-title" placeholder="e.g. Software Engineer Application" maxlength="80">
+        <span class="form-hint">This is just for you to identify the resume on your dashboard.</span>
+      </div>
+    </div>
+
+    <!-- ── Personal Info ── -->
+    <div class="form-section" id="section-personal">
+      <div class="form-section-title">Personal Information</div>
+      <div class="form-group">
+        <label class="form-label" for="p-name">Full Name</label>
+        <input class="form-input" type="text" id="p-name" placeholder="e.g. Arjun Kumar" maxlength="80">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="p-title">Professional Title</label>
+        <input class="form-input" type="text" id="p-title" placeholder="e.g. Software Engineer" maxlength="80">
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="p-email">Email</label>
+          <input class="form-input" type="email" id="p-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="p-phone">Phone</label>
+          <input class="form-input" type="tel" id="p-phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="p-location">Location</label>
+        <input class="form-input" type="text" id="p-location" placeholder="New Delhi, India">
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="p-linkedin">LinkedIn</label>
+          <input class="form-input" type="url" id="p-linkedin" placeholder="linkedin.com/in/yourname">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="p-github">GitHub</label>
+          <input class="form-input" type="url" id="p-github" placeholder="github.com/yourname">
+        </div>
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label" for="p-summary">Professional Summary</label>
+        <textarea class="form-textarea" id="p-summary" rows="4" placeholder="A brief 2-3 line summary of your background, skills, and career goals…"></textarea>
+      </div>
+    </div>
+
+    <!-- ── Education ── -->
+    <div class="form-section" id="section-education">
+      <div class="form-section-title">Education</div>
+      <div class="entry-list" id="edu-list"></div>
+      <button type="button" class="add-entry-btn" id="add-edu-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Education
+      </button>
+    </div>
+
+    <!-- ── Skills ── -->
+    <div class="form-section" id="section-skills">
+      <div class="form-section-title">Technical Skills</div>
+      <div class="form-group mb-0">
+        <label class="form-label" for="skill-input">Add Skills</label>
+        <div class="skills-input-wrapper">
+          <input class="form-input" type="text" id="skill-input" placeholder="e.g. Java, React, Spring Boot…" aria-label="Enter a skill and press Enter or comma">
+          <button type="button" class="btn btn-secondary btn-sm" id="add-skill-btn">Add</button>
+        </div>
+        <span class="form-hint">Press Enter or comma to add each skill.</span>
+      </div>
+      <div class="skills-tags" id="skills-tags" aria-label="Added skills" style="margin-top: 16px;"></div>
+    </div>
+
+    <!-- ── Projects ── -->
+    <div class="form-section" id="section-projects">
+      <div class="form-section-title">Projects</div>
+      <div class="entry-list" id="proj-list"></div>
+      <button type="button" class="add-entry-btn" id="add-proj-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Project
+      </button>
+    </div>
+
+    <!-- ── Certificates ── -->
+    <div class="form-section" id="section-certificates">
+      <div class="form-section-title">Certificates</div>
+      <div class="entry-list" id="cert-list"></div>
+      <button type="button" class="add-entry-btn" id="add-cert-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Certificate
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Action Bar -->
+  <div class="bottom-action-bar">
+    <div class="bottom-action-bar-inner">
+      <div style="font-size: 0.9rem; color: var(--text-2);">Step 1 of 3</div>
+      <button class="btn btn-primary" id="btn-next-step" style="padding: 12px 24px; font-size: 1rem;">
+        Next: Choose Template →
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+# SMART RESUME BUILDER
+
+---
+
+## 1. Project Overview
+
+### 1.1 Project Title
+
+**Smart Resume Builder**
+
+### 1.2 Problem Statement
+
+Creating a professional resume is time-consuming and challenging for many individuals, especially college students. They often face difficulties in formatting, organizing content, and selecting suitable templates. This leads to poorly structured resumes that may not meet industry standards.
+
+### 1.3 Objective
+
+The objective of this project is to develop a web-based application that allows users to quickly create, edit, and customize resumes using various professional templates. The system simplifies resume creation and ensures a structured and visually appealing output.
+
+### 1.4 Target Users
+
+* College Students
+* Fresh Graduates
+
+### 1.5 Project Type
+
+**Web Application**
+
+---
+
+## 2. Functional Requirements
+
+### 2.1 User Features
+
+* User registration and login
+* Enter and edit personal details
+* Add education, skills, projects, and certificates
+* Select resume templates
+* Preview resume
+* Download resume in PDF format
+
+### 2.2 Resume Sections
+
+The resume will include the following sections:
+
+* Personal Information
+* Education
+* Skills
+* Projects
+* Certificates
+
+### 2.3 Template Features
+
+* User can choose from multiple templates
+* User can switch between templates
+* Live preview of resume
+
+### 2.4 Export Options
+
+* Download resume as **PDF**
+
+### 2.5 Admin Module
+
+* Not included in this system
+
+---
+
+## 3. Database Design
+
+### 3.1 User Collection
+
+* user_id
+* name
+* email
+* password
+
+### 3.2 Resume Collection
+
+* resume_id
+* user_id
+* template_name
+* created_date
+
+### 3.3 Resume Details (FAANG-Level Structure)
+
+* personal_info (name, email, phone, linkedin, github)
+* education (college, degree, year, CGPA)
+* skills (technical skills list)
+* projects (title, description, technologies used)
+* certificates (name, issuer, year)
+
+### 3.4 Templates
+
+* Templates are handled in frontend (not stored in database)
+
+---
+
+## 4. System Architecture
+
+### 4.1 Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+### 4.2 Backend
+
+* Spring Boot
+
+### 4.3 Database
+
+* MongoDB
+
+### 4.4 System Flow
+
+User → Frontend → Backend → Database → Response → User Interface
+
+---
+
+## 5. API Design
+
+The system will include the following APIs:
+
+* POST /register → User Registration
+* POST /login → User Login
+* POST /resume → Create Resume
+* PUT /resume/{id} → Update Resume
+* DELETE /resume/{id} → Delete Resume
+* GET /resume/{id} → Fetch Resume
+* GET /resume/download/{id} → Download Resume as PDF
+
+---
+
+## 6. Use Case Flow
+
+1. User registers in the system
+2. User logs into the application
+3. User enters personal and professional details
+4. User selects a resume template
+5. System generates a preview of the resume
+6. User downloads the resume in PDF format
+
+---
+
+## 7. Tech Stack
+
+* Frontend: HTML, CSS, JavaScript
+* Backend: Spring Boot
+* Database: MongoDB
+
+---
+
+## Conclusion
+
+The Smart Resume Builder provides an efficient and user-friendly platform for creating professional resumes. It helps users save time, maintain proper formatting, and generate industry-standard resumes with ease.
+
+---

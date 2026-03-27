@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Resume — Smart Resume Builder</title>
+  <meta name="description" content="Preview your professional resume and download it as a PDF.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <style>
+    /* Clean up the layout since there's no sidebar */
+    .editor-layout { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    .editor-topbar { flex-shrink: 0; }
+    .editor-preview-panel { flex: 1; margin: 0; max-height: 100%; border: none; background: #08080a; }
+    
+    /* Center the paper perfectly */
+    .resume-paper-wrapper { padding: 40px; display: flex; justify-content: center; align-items: flex-start; min-height: 100%; }
+    
+    /* Quick nav actions */
+    .wizard-nav { display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body style="background: var(--bg);">
+<div class="editor-layout">
+
+  <!-- ── Top Bar ── -->
+  <header class="editor-topbar">
+    <div class="editor-topbar-left">
+      <a href="dashboard.html" class="editor-back" id="editor-back" title="Go back to Dashboard">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Dashboard
+      </a>
+      <div class="editor-topbar-divider"></div>
+      <div style="font-family: 'Playfair Display', serif; color: #fff; font-weight: 700; font-size: 1.2rem; margin-right: 12px;">Step 3: Preview</div>
+    </div>
+
+    <div class="editor-topbar-right">
+      <div class="wizard-nav">
+        <button class="btn btn-secondary btn-sm" id="btn-edit-details">✎ Edit Details</button>
+        <button class="btn btn-secondary btn-sm" id="btn-change-template">🎨 Change Template</button>
+      </div>
+      <div class="editor-topbar-divider"></div>
+      <button class="btn btn-primary btn-sm" id="export-pdf" style="padding: 0 16px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Preview Panel ── -->
+  <main class="editor-preview-panel" id="preview-panel" aria-label="Resume preview">
+    <div class="preview-controls" style="left: 50%; transform: translateX(-50%); right: auto;">
+      <button class="preview-zoom-btn" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <span class="preview-zoom-label" id="zoom-label">80%</span>
+      <button class="preview-zoom-btn" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <div class="preview-divider"></div>
+      <button class="preview-zoom-btn" id="zoom-reset" title="Reset zoom" style="font-size:0.65rem;width:auto;padding:0 8px;" aria-label="Reset zoom">Reset</button>
+    </div>
+
+    <div class="resume-paper-wrapper">
+      <div class="resume-paper" id="resume-paper" style="box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/preview.js"></script>
+
+</body>
+</html>

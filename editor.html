@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Editor — Smart Resume Builder</title>
+  <meta name="description" content="Fill in your resume details, choose a template, and download a professional PDF.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<div class="editor-layout">
+
+  <!-- ── Top Bar ── -->
+  <header class="editor-topbar">
+    <div class="editor-topbar-left">
+      <a href="dashboard.html" class="editor-back" id="editor-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Dashboard
+      </a>
+      <div class="editor-topbar-divider"></div>
+      <input
+        type="text"
+        class="editor-title-input"
+        id="editor-resume-title"
+        placeholder="Resume Title"
+        maxlength="80"
+        aria-label="Resume title"
+      >
+      <div class="save-indicator">
+        <span class="save-dot" id="save-dot"></span>
+        <span id="save-label" style="font-size:0.72rem;color:var(--text-muted);">All changes saved</span>
+      </div>
+    </div>
+
+    <div class="editor-topbar-right">
+      <!-- Template Switcher -->
+      <div class="template-switcher" role="group" aria-label="Choose template">
+        <button class="tpl-btn active" data-tpl="classic" id="tpl-classic">Classic</button>
+        <button class="tpl-btn" data-tpl="modern" id="tpl-modern">Modern</button>
+        <button class="tpl-btn" data-tpl="minimal" id="tpl-minimal">Minimal</button>
+      </div>
+      <div class="editor-topbar-divider"></div>
+      <button class="btn btn-primary btn-sm" id="export-pdf">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Form Panel ── -->
+  <aside class="editor-form-panel">
+    <!-- Section Tabs -->
+    <div class="form-section-tabs" role="tablist">
+      <button class="form-section-tab active" data-section="personal" role="tab" aria-selected="true" id="tab-personal">Personal</button>
+      <button class="form-section-tab" data-section="education" role="tab" aria-selected="false" id="tab-education">Education</button>
+      <button class="form-section-tab" data-section="skills" role="tab" aria-selected="false" id="tab-skills">Skills</button>
+      <button class="form-section-tab" data-section="projects" role="tab" aria-selected="false" id="tab-projects">Projects</button>
+      <button class="form-section-tab" data-section="certificates" role="tab" aria-selected="false" id="tab-certificates">Certificates</button>
+    </div>
+
+    <!-- ── Personal Info Section ── -->
+    <div class="form-section active" id="section-personal">
+      <div class="form-section-content">
+        <div class="form-section-title">Personal Information</div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-name">Full Name</label>
+          <input class="form-input" type="text" id="p-name" placeholder="e.g. Arjun Kumar" maxlength="80">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-title">Professional Title</label>
+          <input class="form-input" type="text" id="p-title" placeholder="e.g. Software Engineer" maxlength="80">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="p-email">Email</label>
+            <input class="form-input" type="email" id="p-email" placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-phone">Phone</label>
+            <input class="form-input" type="tel" id="p-phone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-location">Location</label>
+          <input class="form-input" type="text" id="p-location" placeholder="New Delhi, India">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="p-linkedin">LinkedIn</label>
+            <input class="form-input" type="url" id="p-linkedin" placeholder="linkedin.com/in/yourname">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-github">GitHub</label>
+            <input class="form-input" type="url" id="p-github" placeholder="github.com/yourname">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-summary">Professional Summary</label>
+          <textarea
+            class="form-textarea"
+            id="p-summary"
+            rows="4"
+            placeholder="A brief 2-3 line summary of your background, skills, and career goals…"
+          ></textarea>
+          <span class="form-hint">Keep it under 60 words. Clear, specific, impactful.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Education Section ── -->
+    <div class="form-section" id="section-education">
+      <div class="form-section-content">
+        <div class="form-section-title">Education</div>
+        <div class="entry-list" id="edu-list"></div>
+        <button type="button" class="add-entry-btn" id="add-edu-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Education
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Skills Section ── -->
+    <div class="form-section" id="section-skills">
+      <div class="form-section-content">
+        <div class="form-section-title">Technical Skills</div>
+        <div class="form-group">
+          <label class="form-label" for="skill-input">Add Skills</label>
+          <div class="skills-input-wrapper">
+            <input
+              class="form-input"
+              type="text"
+              id="skill-input"
+              placeholder="e.g. Java, React, Spring Boot…"
+              aria-label="Enter a skill and press Enter or comma"
+            >
+            <button type="button" class="btn btn-secondary btn-sm" id="add-skill-btn" style="white-space:nowrap;">Add</button>
+          </div>
+          <span class="form-hint">Press Enter or comma to add each skill.</span>
+        </div>
+        <div class="skills-tags" id="skills-tags" aria-label="Added skills"></div>
+      </div>
+    </div>
+
+    <!-- ── Projects Section ── -->
+    <div class="form-section" id="section-projects">
+      <div class="form-section-content">
+        <div class="form-section-title">Projects</div>
+        <div class="entry-list" id="proj-list"></div>
+        <button type="button" class="add-entry-btn" id="add-proj-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Project
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Certificates Section ── -->
+    <div class="form-section" id="section-certificates">
+      <div class="form-section-content">
+        <div class="form-section-title">Certificates</div>
+        <div class="entry-list" id="cert-list"></div>
+        <button type="button" class="add-entry-btn" id="add-cert-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Certificate
+        </button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── Preview Panel ── -->
+  <main class="editor-preview-panel" id="preview-panel" aria-label="Resume preview">
+    <div class="preview-controls">
+      <button class="preview-zoom-btn" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+      <span class="preview-zoom-label" id="zoom-label">80%</span>
+      <button class="preview-zoom-btn" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <div class="preview-divider"></div>
+      <button class="preview-zoom-btn" id="zoom-reset" title="Reset zoom" style="font-size:0.65rem;width:auto;padding:0 8px;" aria-label="Reset zoom">Reset</button>
+    </div>
+
+    <div class="resume-paper-wrapper">
+      <div class="resume-paper" id="resume-paper">
+        <!-- Rendered by editor.js -->
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/editor.js"></script>
+
+</body>
+</html>

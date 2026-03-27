@@ -1,0 +1,145 @@
+{
+  "users": [
+    {
+      "id": "mn8h9agnebn4s",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "password123"
+    },
+    {
+      "id": "mn8i8ysb1q4wl",
+      "name": "raj",
+      "email": "raj21@gmail.com",
+      "password": "Lov@e123"
+    },
+    {
+      "id": "mn8k4mdab6nue",
+      "name": "Durgaprasad Kothapalli",
+      "email": "luckyprasad817@gmail.com",
+      "password": "",
+      "googleId": "112812102597533795526",
+      "picture": "https://lh3.googleusercontent.com/a/ACg8ocLG4Ex-i974ntj7BX8YZhkOHXZmIoZl6yCTSF2b1qoMoyqC_ubR=s96-c"
+    }
+  ],
+  "resumes": [
+    {
+      "_id": "mn8i97b4vwk5s",
+      "userId": "mn8i8ysb1q4wl",
+      "title": "Untitled Resume",
+      "template": "elegant",
+      "data": {
+        "personal": {
+          "name": "ygd",
+          "title": "Software engineer",
+          "email": "luckyprasad817@gmail.com",
+          "phone": "+919346462509",
+          "location": "Andhrapradesh, India",
+          "linkedin": "https://www.linkedin.com/in/durgaprasad-kothapalli/",
+          "github": "https://github.com/Durgaprasad00001",
+          "summary": "Aspiring DevOps engineer with knowledge of cloud computing, containerization, and automation tools. Familiar with technologies like Docker, Kubernetes, and CI/CD pipelines. Passionate about optimizing workflows and improving system performance."
+        },
+        "skills": [
+          "Programming Languages – Java, Python, C",
+          "Web Development – HTML, CSS, JavaScript, React",
+          "Database Management – MySQL / MongoDB",
+          "Version Control – Git & GitHub Cloud Computing Basics – AWS / Azure DevOps Fundamentals – Docker, Kubernetes, CI/CD Problem Solving & Logical Thinking Operating Systems & Computer Networks Basics Communication & Team Collaboration"
+        ],
+        "education": [
+          {
+            "college": "Adiya college of engineering and technology",
+            "degree": "B.Tech, CSE",
+            "year": "2023-2027",
+            "cgpa": "7.89"
+          }
+        ],
+        "projects": [
+          {
+            "title": "Smart Student Management System",
+            "tech": "Frontend: HTML, CSS, JavaScript, React",
+            "description": "\nDeveloped a full-stack web application to manage student records, attendance, and academic performance.\nImplemented secure user authentication and authorization for both admin and student roles.\nDesigned and developed a responsive user interface using React for better user experience.\nBuilt RESTful APIs using Node.js and Express to handle backend operations efficiently.\nIntegrated MongoDB for efficient data storage, retrieval, and management of student information.\nAdded features like attendance tracking, marks management, and student data search functionality.\nEnsured smooth communication between frontend and backend using API integration.",
+            "link": ""
+          }
+        ],
+        "certificates": [
+          {
+            "name": "Web Development (HTML, CSS, JavaScript)",
+            "issuer": "Google",
+            "year": "2024"
+          }
+        ]
+      },
+      "createdAt": "2026-03-27T06:13:15.712Z",
+      "updatedAt": "2026-03-27T06:28:43.505Z"
+    },
+    {
+      "_id": "mn8jn571pt6p3",
+      "userId": "local-1774594316819",
+      "title": "Untitled Resume",
+      "template": "creative",
+      "data": {
+        "personal": {
+          "name": "Kothapalli Durga",
+          "title": "Software engineer",
+          "email": "luckyprasad817@gmail.com",
+          "phone": "+919346462509",
+          "location": "Andhrapradesh, India",
+          "linkedin": "https://www.linkedin.com/in/durgaprasad-kothapalli/",
+          "github": "https://github.com/Durgaprasad00001",
+          "summary": "xdcdcxssjbdcygdiyhouxsyfq qlkdnbddq cqeuciqc qegu c"
+        },
+        "skills": [
+          "Version Control – Git & GitHub Cloud Computing Basics – AWS / Azure DevOps Fundamentals – Docker, Kubernetes, CI/CD Problem Solving & Logical Thinking Operating Systems & Computer Networks Basics Communication & Team Collaboration"
+        ],
+        "education": [
+          {
+            "college": "deddd",
+            "degree": "dded",
+            "year": "55-752",
+            "cgpa": "425"
+          }
+        ],
+        "projects": [
+          {
+            "title": "ssxexd",
+            "tech": "ddedds",
+            "description": "esrdtfghuesc rdrfyugb",
+            "link": ""
+          }
+        ],
+        "certificates": [
+          {
+            "name": "redrctyv gvgv",
+            "issuer": "erghn",
+            "year": "455"
+          }
+        ]
+      },
+      "createdAt": "2026-03-27T06:52:05.773Z",
+      "updatedAt": "2026-03-27T06:54:20.334Z"
+    },
+    {
+      "_id": "mn8k4q09m4rmc",
+      "userId": "mn8k4mdab6nue",
+      "title": "Untitled Resume",
+      "template": "minimal",
+      "data": {
+        "personal": {
+          "name": "",
+          "title": "",
+          "email": "",
+          "phone": "",
+          "location": "",
+          "linkedin": "",
+          "github": "",
+          "summary": ""
+        },
+        "skills": [],
+        "education": [],
+        "projects": [],
+        "certificates": []
+      },
+      "createdAt": "2026-03-27T07:05:45.897Z",
+      "updatedAt": "2026-03-27T07:58:40.818Z"
+    }
+  ]
+}
